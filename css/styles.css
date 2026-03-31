@@ -350,16 +350,51 @@ section {
 .menu-toggle {
     display: none;
     flex-direction: column;
-    gap: 5px;
-    padding: var(--spacing-xs);
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background: var(--gray-50);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-base);
+    box-shadow: var(--shadow-sm);
+    z-index: 1001;
+    border: 1px solid var(--gray-200);
+    position: relative;
+    padding: 0;
+}
+
+.menu-toggle:hover {
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-red);
 }
 
 .menu-toggle span {
-    width: 25px;
-    height: 3px;
-    background: var(--gray-800);
-    border-radius: var(--radius-sm);
-    transition: var(--transition-base);
+    width: 24px;
+    height: 2.5px;
+    background: var(--primary-red);
+    border-radius: var(--radius-full);
+    transition: all 0.4s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+    position: absolute;
+}
+
+.menu-toggle span:nth-child(1) { transform: translateY(-8px); }
+.menu-toggle span:nth-child(2) { transform: translateX(0); }
+.menu-toggle span:nth-child(3) { transform: translateY(8px); }
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(0) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(0) rotate(-45deg);
 }
 
 /* ==========================================
@@ -1305,7 +1340,7 @@ section {
     bottom: 30px;
     left: 30px;
     width: 120px;
-    z-index: var(--z-fixed);
+    z-index: 9999;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1434,7 +1469,9 @@ section {
     }
     
     .mascot-badge {
-        display: none;
+        display: block;
+        font-size: 0.65rem;
+        padding: 4px 8px;
     }
     
     .mascot-surprise {
@@ -1443,9 +1480,12 @@ section {
     }
 }
 
+/* Mascot remains visible on very small screens */
 @media (max-width: 480px) {
     .mascot-float {
-        display: none;
+        width: 65px; /* Slightly smaller for very small devices */
+        bottom: 15px;
+        left: 15px;
     }
 }
 
@@ -1506,18 +1546,20 @@ section {
 
     .nav-menu {
         position: fixed;
-        top: 70px;
+        top: 0;
         left: -100%;
-        width: 100%;
-        height: calc(100vh - 70px);
+        width: 85%;
+        max-width: 320px;
+        height: 100vh;
         background: var(--white);
         flex-direction: column;
-        padding: var(--spacing-xl);
-        box-shadow: var(--shadow-lg);
-        transition: var(--transition-base);
-        gap: var(--spacing-md);
+        padding: 100px var(--spacing-xl) 40px;
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.5s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+        gap: var(--spacing-sm);
         align-items: flex-start;
         overflow-y: auto;
+        z-index: 1000;
     }
 
     .nav-menu.active {
@@ -1525,9 +1567,24 @@ section {
     }
 
     .nav-link {
-        font-size: 1.125rem;
-        padding: var(--spacing-sm) 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+        padding: var(--spacing-md) 0;
         width: 100%;
+        border-bottom: 1px solid var(--gray-100);
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+        color: var(--gray-800);
+    }
+
+    .nav-link:hover {
+        color: var(--primary-red);
+        padding-left: 10px;
+    }
+
+    .nav-link::after {
+        display: none;
     }
 
     .hero-content {
@@ -1629,7 +1686,5 @@ section {
         right: 20px;
     }
 
-    .mascot-float {
-        display: none; /* Hide mascot on small phones to see footer better */
-    }
+    /* Mascot visibility ensured */
 }
