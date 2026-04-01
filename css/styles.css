@@ -870,9 +870,25 @@ section {
     margin-bottom: var(--spacing-sm);
 }
 
+.promo-featured h3 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.2;
+}
+
 .promo-content p {
     margin-bottom: var(--spacing-md);
     opacity: 0.95;
+}
+
+.promo-featured p {
+    color: var(--white) !important;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.4;
+    opacity: 1;
+    margin-bottom: var(--spacing-lg);
 }
 
 .promo-discount {
@@ -885,14 +901,14 @@ section {
 }
 
 .discount-amount {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     font-weight: 800;
     line-height: 1.2;
     display: block;
 }
 
 .discount-text {
-    font-size: 1rem;
+    font-size: 1.2rem;
     font-weight: 600;
     display: block;
 }
@@ -1126,6 +1142,8 @@ section {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: var(--spacing-lg);
+    max-width: 800px;
+    margin: 0 auto;
 }
 
 .contact-card {
@@ -1167,6 +1185,10 @@ section {
 
 .tiktok-icon {
     background: #000000;
+}
+
+.facebook-icon {
+    background: #1877F2;
 }
 
 .contact-card:hover .contact-icon {
